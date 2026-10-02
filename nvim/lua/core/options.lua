@@ -45,15 +45,19 @@ vim.opt.formatoptions:remove({ "c", "r", "o" }) -- don't insert the current comm
 vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- separate vim plugins from neovim in case vim still in use
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 
+-- Copy to the local (Mac) clipboard over SSH/tmux via OSC 52.
+-- Paste reads Neovim's own registers; most terminals block OSC 52 reads (use Cmd+V for Mac clipboard).
+local function paste()
+	return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+end
 vim.g.clipboard = {
-	name = "xclip",
+	name = "OSC 52",
 	copy = {
-		["+"] = "xclip -selection clipboard",
-		["*"] = "xclip -selection primary",
+		["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+		["*"] = require("vim.ui.clipboard.osc52").copy("*"),
 	},
 	paste = {
-		["+"] = "xclip -selection clipboard -o",
-		["*"] = "xclip -selection primary -o",
+		["+"] = paste,
+		["*"] = paste,
 	},
-	cache_enabled = 1,
 }
