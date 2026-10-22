@@ -25,7 +25,8 @@ return {
 		{ "<leader>sd", "<cmd>Telescope diagnostics<cr>", desc = "[S]earch [D]iagnostics" },
 		{ "<leader>sr", "<cmd>Telescope resume<cr>", desc = "[S]earch [R]resume" },
 		{ "<leader>s.", "<cmd>Telescope oldfiles<cr>", desc = "[S]earch Recent Files" },
-		{ "<C-p>", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
+		-- <C-p> is not usable inside zellij: it is the shared Pane-mode trigger.
+		{ "<leader>f", "<cmd>Telescope find_files<cr>", desc = "[F]ind Files" },
 		{
 			"<leader>s/",
 			function()
@@ -76,17 +77,19 @@ return {
 			defaults = {
 				mappings = {
 					i = {
-						["<C-n>"] = actions.move_selection_next,
-						["<C-p>"] = actions.move_selection_previous,
+						-- <C-n>/<C-p>/<C-t>/<C-q> are not usable inside zellij (shared
+						-- mode triggers), so the standard replacements below are used.
+						["<C-j>"] = actions.move_selection_next,
+						["<C-k>"] = actions.move_selection_previous,
 						["<Down>"] = actions.move_selection_next,
 						["<Up>"] = actions.move_selection_previous,
 						["<CR>"] = select_and_force_position,
 						["<C-x>"] = actions.select_horizontal,
 						["<C-v>"] = actions.select_vertical,
-						["<C-t>"] = actions.select_tab,
+						["<C-Tab>"] = actions.select_tab,
 						["<C-u>"] = actions.preview_scrolling_up,
 						["<C-d>"] = actions.preview_scrolling_down,
-						["<C-q>"] = actions.send_to_qflist + actions.open_qflist,
+						["<C-a>"] = actions.send_to_qflist + actions.open_qflist,
 					},
 					n = {
 						["<Esc>"] = actions.close,

@@ -12,7 +12,8 @@ vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = tr
 vim.keymap.set("n", "<Esc>", ":noh<CR>", opts)
 
 -- Save file
-vim.keymap.set("n", "<C-s>", ":noautocmd w<CR>", opts)
+-- <C-s> is not usable inside zellij: it is the shared Scroll-mode trigger.
+vim.keymap.set("n", "<leader>ww", ":noautocmd w<CR>", opts)
 
 -- Quit file
 vim.keymap.set("n", "<leader>q", ":q<CR>", opts)
@@ -53,7 +54,8 @@ vim.keymap.set("n", "<leader>sz", ":close<CR>", opts) -- close current split win
 -- Navigate between splits
 vim.keymap.set("n", "<C-k>", ":wincmd k<CR>", opts)
 vim.keymap.set("n", "<C-j>", ":wincmd j<CR>", opts)
-vim.keymap.set("n", "<C-h>", ":wincmd h<CR>", opts)
+-- <C-h> is not usable inside zellij: it is the shared Move-mode trigger.
+vim.keymap.set("n", "<leader>w", ":wincmd h<CR>", opts)
 vim.keymap.set("n", "<C-l>", ":wincmd l<CR>", opts)
 
 -- Tabs
@@ -76,8 +78,9 @@ vim.keymap.set("v", "<", "<gv", opts)
 vim.keymap.set("v", ">", ">gv", opts)
 
 -- Move text up and down
-vim.keymap.set("v", "<A-j>", ":m .+1<CR>==", opts)
-vim.keymap.set("v", "<A-k>", ":m .-2<CR>==", opts)
+-- <A-j>/<A-k> are not usable inside zellij: Alt-j/Alt-k are MoveFocus in all modes.
+vim.keymap.set("v", "<C-j>", ":m .+1<CR>==", opts)
+vim.keymap.set("v", "<C-k>", ":m .-2<CR>==", opts)
 
 -- Keep last yanked when pasting
 vim.keymap.set("v", "p", '"_dP', opts)
