@@ -79,6 +79,10 @@ function M.setup_theme(transparent)
 			},
 			lualine_x = {
 				{
+					function() return require("plantview").statusline() end,
+					cond = function() return package.loaded["plantview"] ~= nil and vim.bo.filetype == "plantuml" end,
+				},
+				{
 					"diagnostics",
 					sources = { "nvim_diagnostic" },
 					symbols = { error = " ", warn = " ", info = " ", hint = " " },

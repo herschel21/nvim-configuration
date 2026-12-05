@@ -33,6 +33,7 @@ local plugins = {
 	{ import = "plugins.treesitter" },
 	{ import = "plugins.latex-nvim" },
 	{ import = "plugins.markdown-preview" },
+	{ import = "plugins.plantview" }, -- PlantUML compile/preview
 
 	-- Editor Features
 	{ import = "plugins.nvim-tree" }, -- File explorer
