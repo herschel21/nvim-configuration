@@ -2,184 +2,125 @@
 
 ## 🛠️ Installation
 
-You can install this Neovim configuration easily with the following command:
+This config is installed by [nix-dotfiles](https://github.com/herschel21/nix-dotfiles):
+its `bootstrap.sh` clones this repo to `~/dotfiles/nvim-configuration`, and Home Manager
+links `nvim/` to `~/.config/nvim`. Edits here take effect the next time you start Neovim.
 
-```bash
-bash -c "$(wget https://raw.githubusercontent.com/herschel21/nvim-configuration/release-1.1/install.sh -O -)"
-```
-
-This command downloads and runs the installation script, which will set up the Neovim configuration for you.
-
-## 🗑️ Removal
-
-To uninstall this Neovim configuration and revert back to your previous setup, use:
-
-```bash
-bash -c "$(wget https://raw.githubusercontent.com/herschel21/nvim-configuration/release-1.1/uninstall.sh -O -)"
-```
-
-## 🚀 Usage
-
-After installation, simply run `nvim` to start Neovim with the new configuration.
+Mason installs `clangd` and `lua_ls` when you first open a C, C++, Lua or Rust file.
+`rust-analyzer` comes from Nix.
 
 ## ⌨️ Keymaps
 
-# Neovim Keymaps
+The leader key is `<Space>`. `Ctrl+p`, `Ctrl+n`, `Ctrl+s`, `Ctrl+h` and `Ctrl+g` belong to
+Zellij, so nothing here depends on them.
 
-## General
+### General
 
 | Keymap | Mode | Action |
 |--------|------|--------|
-| `<Space>` | Normal | Leader key |
 | `jk` or `kj` | Insert | Exit insert mode |
-| `<Ctrl-s>` | Normal | Save file |
-| `<Space>sn` | Normal | Save file without auto-formatting |
-| `<Ctrl-q>` | Normal | Quit file |
+| `<leader>ww` | Normal | Save file |
+| `<leader>q` | Normal | Quit window |
 | `<Esc>` | Normal | Clear search highlights |
-| `<Space>z` | Normal | Toggle Transparency |
+| `<leader>z` | Normal | Toggle transparent background |
+| `<leader>lw` | Normal | Toggle line wrapping |
+| `<leader>do` | Normal | Toggle diagnostics |
 
-## Navigation
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `j` and `k` | Normal | Move through wrapped lines |
-| `<Ctrl-d>` | Normal | Scroll down and center |
-| `<Ctrl-u>` | Normal | Scroll up and center |
-| `n` | Normal | Find next and center |
-| `N` | Normal | Find previous and center |
-| `<Tab>` | Normal | Next buffer |
-| `<Shift-Tab>` | Normal | Previous buffer |
-
-## Window Management
+### Movement and editing
 
 | Keymap | Mode | Action |
 |--------|------|--------|
-| `<Space>v` | Normal | Split window vertically |
-| `<Space>h` | Normal | Split window horizontally |
-| `<Space>se` | Normal | Make split windows equal size |
-| `<Space>xs` | Normal | Close current split window |
-| `<Ctrl-k>` | Normal | Navigate to split above |
-| `<Ctrl-j>` | Normal | Navigate to split below |
-| `<Ctrl-h>` | Normal | Navigate to left split |
-| `<Ctrl-l>` | Normal | Navigate to right split |
-| `<Ctrl-Up>` | Normal | Decrease window height |
-| `<Ctrl-Down>` | Normal | Increase window height |
-| `<Ctrl-Left>` | Normal | Decrease window width |
-| `<Ctrl-Right>` | Normal | Increase window width |
+| `<C-d>` / `<C-u>` | Normal | Scroll half a page and center |
+| `n` / `N` | Normal | Next / previous match and center |
+| `<C-o>` / `<C-i>` | Normal | Jump back / forward (built in) |
+| `x` | Normal | Delete character without copying |
+| `<leader>+` / `<leader>-` | Normal | Increment / decrement number |
+| `<leader>j` | Normal | Replace word under cursor (repeat with `.`) |
+| `<leader>y` / `<leader>Y` | Normal, Visual / Normal | Yank to system clipboard |
+| `<` / `>` | Visual | Indent and keep selection |
+| `<C-j>` / `<C-k>` | Visual | Move selected lines down / up |
+| `p` | Visual | Paste without losing the last yank |
+| `<C-Space>` | Normal, Visual | Select syntax node / grow selection |
+| `<BS>` | Visual | Shrink selection |
+| `af` / `if`, `ac` / `ic` | Visual, Operator | Outer / inner function, class |
+| `gcc` / `gc` | Normal / Visual | Toggle line comment |
+| `gbc` / `gb` | Normal / Visual | Toggle block comment |
 
-## Tab Management
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<Space>to` | Normal | Open new tab |
-| `<Space>tx` | Normal | Close current tab |
-| `<Space>tn` | Normal | Go to next tab |
-| `<Space>tp` | Normal | Go to previous tab |
-
-## Buffer Management
+### Windows, buffers and tabs
 
 | Keymap | Mode | Action |
 |--------|------|--------|
-| `<Space>x` | Normal | Close buffer |
-| `<Space>b` | Normal | New buffer |
-
-## Text Manipulation
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `x` | Normal | Delete single character without copying |
-| `<Space>+` | Normal | Increment number |
-| `<Space>-` | Normal | Decrement number |
-| `<` and `>` | Visual | Stay in indent mode |
-| `<Alt-k>` | Visual | Move text up |
-| `<Alt-j>` | Visual | Move text down |
-| `p` | Visual | Keep last yanked when pasting |
-| `<Space>j` | Normal | Replace word under cursor |
-| `<Space>y` | Normal, Visual | Yank to system clipboard |
-| `<Space>Y` | Normal | Yank entire line to system clipboard |
-
-## Misc
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<Space>lw` | Normal | Toggle line wrapping |
-| `<Space>do` | Normal | Toggle diagnostics |
-| `<Space>ss` | Normal | Save session |
-| `<Space>sl` | Normal | Load session |
-
-## Autocompletion (nvim-cmp)
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<C-j>` | Insert | Select next item |
-| `<C-k>` | Insert | Select previous item |
-| `<CR>` | Insert | Confirm completion |
-| `<C-c>` | Insert | Trigger completion manually |
-| `<C-l>` | Insert, Select | Expand or jump forward in snippet |
-| `<C-h>` | Insert, Select | Jump backward in snippet |
-| `<Tab>` | Insert, Select | Select next item or expand/jump in snippet |
-| `<S-Tab>` | Insert, Select | Select previous item or jump backward in snippet |
-
-## File Explorer (Neo-tree)
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `\` | Normal | Reveal current file in Neo-tree |
-| `<leader>e` | Normal | Toggle Neo-tree |
-
-## Commenting (Comment.nvim)
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<C-_>` | Normal | Toggle comment for current line |
-| `<C-c>` | Normal | Toggle comment for current line |
-| `<C-/>` | Normal | Toggle comment for current line |
-| `<C-_>` | Visual | Toggle comment for selected lines |
-| `<C-c>` | Visual | Toggle comment for selected lines |
-| `<C-/>` | Visual | Toggle comment for selected lines |
-
-## LSP
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `gd` | Normal | Go to definition |
-| `gD` | Normal | Go to declaration |
-| `gr` | Normal | Show references |
-| `gi` | Normal | Go to implementation |
-| `<space>rn` | Normal | Rename symbol |
-| `<space>ca` | Normal | Code action |
-| `<space>d` | Normal | Show diagnostics |
-
-## Fuzzy Finder (Telescope)
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<leader>?` | Normal | Find recently opened files |
-| `<leader>sb` | Normal | Search existing buffers |
-| `<leader>sm` | Normal | Search marks |
-| `<leader>gf` | Normal | Search Git files |
-| `<leader>gc` | Normal | Search Git commits |
-| `<leader>gcf` | Normal | Search Git commits for current file |
-| `<leader>gb` | Normal | Search Git branches |
-| `<leader>gs` | Normal | Search Git status (diff view) |
-| `<leader>sf` | Normal | Search files |
-| `<leader>sh` | Normal | Search help tags |
-| `<leader>sw` | Normal | Search current word |
-| `<leader>sg` | Normal | Search by grep |
-| `<leader>sd` | Normal | Search diagnostics |
-| `<leader>sr` | Normal | Resume last search |
-| `<leader>s.` | Normal | Search recent files |
-| `<leader><leader>` | Normal | Find existing buffers |
-| `<leader>s/` | Normal | Live grep in open files |
-| `<leader>/` | Normal | Fuzzy search in current buffer |
-
-## Bufferline
-
-| Keymap | Mode | Action |
-|--------|------|--------|
-| `<Tab>` | Normal | Go to next buffer |
-| `<S-Tab>` | Normal | Go to previous buffer |
+| `<leader>sv` / `<leader>sx` | Normal | Split vertically / horizontally |
+| `<leader>se` / `<leader>sz` | Normal | Equalize splits / close split |
+| `<leader>w` | Normal | Go to left split |
+| `<C-j>` / `<C-k>` / `<C-l>` | Normal | Go to split below / above / right |
+| `<C-Up>` / `<C-Down>` / `<C-Left>` / `<C-Right>` | Normal | Resize split |
+| `<S-l>` / `<S-h>` | Normal | Next / previous buffer |
 | `<leader>1` to `<leader>9` | Normal | Go to buffer 1-9 |
+| `<leader>x` / `<leader>b` | Normal | Close buffer / new buffer |
+| `<leader>to` / `<leader>tx` | Normal | Open / close tab |
+| `<leader>tn` / `<leader>tp` | Normal | Next / previous tab |
+
+### Files and search
+
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<leader>e` / `\` | Normal | Toggle nvim-tree / reveal current file |
+| `<leader>f` or `<leader>sf` | Normal | Find files |
+| `<leader>sg` / `<leader>sw` | Normal | Grep / search word under cursor |
+| `<leader>/` / `<leader>s/` | Normal | Search in buffer / in open files |
+| `<leader>sb` / `<leader>sm` | Normal | Buffers / marks |
+| `<leader>?` or `<leader>s.` | Normal | Recent files |
+| `<leader>sh` / `<leader>sd` | Normal | Help / diagnostics |
+| `<leader>sr` / `<leader>sR` | Normal | Resume last search / search and replace |
+| `<leader>o` / `<leader>on` | Normal | Code outline / outline navigation |
+
+Inside Telescope: `<C-j>` / `<C-k>` move, `<C-x>` / `<C-v>` open in a split, `<C-t>` opens
+in a tab, `<C-a>` sends to the quickfix list.
+
+### LSP
+
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `gd` / `gD` | Normal | Go to definition / declaration |
+| `gr` / `gI` | Normal | References / implementation |
+| `<leader>D` | Normal | Type definition |
+| `<leader>ds` / `<leader>dw` | Normal | Document / workspace symbols |
+| `<leader>de` | Normal | Show diagnostic |
+| `[d` / `]d` | Normal | Previous / next diagnostic |
+| `<leader>rn` / `<leader>ca` | Normal | Rename / code action |
+| `<leader>th` | Normal | Toggle inlay hints |
+
+### Completion
+
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<C-j>` / `<C-k>`, `<Tab>` / `<S-Tab>` | Insert | Next / previous item |
+| `<CR>` / `<C-Space>` | Insert | Confirm / trigger completion |
+| `<C-u>` / `<C-f>` | Insert | Scroll documentation |
+| `<C-l>` / `<C-e>` | Insert, Select | Jump forward / back in snippet |
+
+### Git
+
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<leader>gs` | Normal | Neogit status |
+| `<leader>gc` / `<leader>gp` / `<leader>gl` | Normal | Commit / push / pull |
+| `<leader>gb` / `<leader>glg` / `<leader>grf` | Normal | Branch / log / reflog |
+| `<leader>gdd` | Normal | Push with the `qnx-dut53` target option |
+| `]c` / `[c` | Normal | Next / previous hunk |
+| `<leader>hs` / `<leader>hr` / `<leader>hu` | Normal | Stage / reset / undo stage hunk |
+| `<leader>hp` / `<leader>hb` / `<leader>hd` | Normal | Preview / blame / diff |
+| `<leader>tb` | Normal | Toggle line blame |
+
+### Sessions and documents
+
+| Keymap | Mode | Action |
+|--------|------|--------|
+| `<leader>wr` / `<leader>ws` / `<leader>wd` | Normal | Search / save / delete session |
+| `<leader>wa` | Normal | Toggle session autosave |
+| `<leader>mp` | Normal | Markdown preview |
+| `<leader>pc` / `<leader>pv` / `<leader>pt` | Normal | PlantUML: compile / view / toggle auto compile |
 
 ---
 
