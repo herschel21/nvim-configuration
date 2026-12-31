@@ -13,7 +13,7 @@ vim.keymap.set("n", "<Esc>", ":noh<CR>", opts)
 
 -- Save file
 -- <C-s> is not usable inside zellij: it is the shared Scroll-mode trigger.
-vim.keymap.set("n", "<leader>ww", ":noautocmd w<CR>", opts)
+vim.keymap.set("n", "<leader>ww", ":w<CR>", opts)
 
 -- Quit file
 vim.keymap.set("n", "<leader>q", ":q<CR>", opts)
@@ -79,8 +79,8 @@ vim.keymap.set("v", ">", ">gv", opts)
 
 -- Move text up and down
 -- <A-j>/<A-k> are not usable inside zellij: Alt-j/Alt-k are MoveFocus in all modes.
-vim.keymap.set("v", "<C-j>", ":m .+1<CR>==", opts)
-vim.keymap.set("v", "<C-k>", ":m .-2<CR>==", opts)
+vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv", opts)
+vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv", opts)
 
 -- Keep last yanked when pasting
 vim.keymap.set("v", "p", '"_dP', opts)

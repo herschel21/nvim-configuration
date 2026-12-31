@@ -1,6 +1,6 @@
 return {
 	"neovim/nvim-lspconfig",
-	ft = { "c", "cpp", "lua" },
+	ft = { "c", "cpp", "lua", "rust" },
 	dependencies = {
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
@@ -41,12 +41,12 @@ return {
 			callback = function(event)
 				local uri = vim.uri_from_bufnr(event.buf)
 				if not uri:match("^file://") then
-					local client = vim.lsp.get_client_by_id(event.data.client_id)
-					if client then
-						vim.schedule(function()
-							vim.lsp.stop_client(client.id)
-						end)
-					end
+					-- Detach only this buffer; the client may be serving real files too
+					vim.schedule(function()
+						if vim.lsp.buf_is_attached(event.buf, event.data.client_id) then
+							vim.lsp.buf_detach_client(event.buf, event.data.client_id)
+						end
+					end)
 				end
 			end,
 		})
@@ -145,5 +145,12 @@ return {
 		require("mason-lspconfig").setup({
 			ensure_installed = vim.tbl_keys(servers),
 		})
+
+		-- rust-analyzer comes from Nix with the Rust toolchain, not from Mason,
+		-- so mason-lspconfig does not enable it for us.
+		if vim.fn.executable("rust-analyzer") == 1 then
+			vim.lsp.config("rust_analyzer", { capabilities = capabilities })
+			vim.lsp.enable("rust_analyzer")
+		end
 	end,
 }

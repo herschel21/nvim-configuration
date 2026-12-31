@@ -77,7 +77,7 @@ return {
 			defaults = {
 				mappings = {
 					i = {
-						-- <C-n>/<C-p>/<C-t>/<C-q> are not usable inside zellij (shared
+						-- <C-n>/<C-p> are not usable inside zellij (shared
 						-- mode triggers), so the standard replacements below are used.
 						["<C-j>"] = actions.move_selection_next,
 						["<C-k>"] = actions.move_selection_previous,
@@ -86,7 +86,7 @@ return {
 						["<CR>"] = select_and_force_position,
 						["<C-x>"] = actions.select_horizontal,
 						["<C-v>"] = actions.select_vertical,
-						["<C-Tab>"] = actions.select_tab,
+						["<C-t>"] = actions.select_tab,
 						["<C-u>"] = actions.preview_scrolling_up,
 						["<C-d>"] = actions.preview_scrolling_down,
 						["<C-a>"] = actions.send_to_qflist + actions.open_qflist,
@@ -100,13 +100,13 @@ return {
 				prompt_prefix = " ",
 				selection_caret = " ",
 				path_display = { "truncate" },
-				file_ignore_patterns = { ".git/", "node_modules" },
+				file_ignore_patterns = { "^%.git/", "/%.git/", "node_modules/" },
 				dynamic_preview_title = true,
 				results_title = false,
 			},
 			pickers = {
 				find_files = {
-					file_ignore_patterns = { "node_modules", ".git", ".venv", "*.pyc" },
+					file_ignore_patterns = { "node_modules/", "^%.git/", "/%.git/", "^%.venv/", "/%.venv/", "%.pyc$" },
 					hidden = true,
 					follow = true,
 				},
@@ -114,7 +114,7 @@ return {
 					additional_args = function()
 						return { "--hidden" }
 					end,
-					file_ignore_patterns = { "node_modules", ".git", ".venv", "*.min.js" },
+					file_ignore_patterns = { "node_modules/", "^%.git/", "/%.git/", "^%.venv/", "/%.venv/", "%.min%.js$" },
 				},
 				buffers = {
 					ignore_current_buffer = true,

@@ -1,6 +1,6 @@
 return {
 	"hrsh7th/nvim-cmp",
-	ft = { "c", "cpp", "lua" },
+	ft = { "c", "cpp", "lua", "rust" },
 	dependencies = {
 		{
 			"L3MON4D3/LuaSnip",
@@ -43,7 +43,7 @@ return {
 				completion = cmp.config.window.bordered(),
 				documentation = cmp.config.window.bordered(),
 			},
-			-- Note: <C-n>, <C-p>, <C-b> and <C-h> are not usable inside zellij
+			-- Note: <C-n>, <C-p> and <C-h> are not usable inside zellij
 			-- (shared mode triggers), so the standard replacements below are used.
 			mapping = cmp.mapping.preset.insert({
 				["<C-j>"] = cmp.mapping.select_next_item(),

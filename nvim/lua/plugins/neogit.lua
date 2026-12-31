@@ -21,8 +21,8 @@ return {
         { "<leader>grf", "<cmd>split | terminal git reflog<cr>", desc = "Git reflog" },
         {
             "<leader>gdd",
-            "<cmd>split | terminal git push -f --push-option=target=qnx-dut53<cr>",
-            desc = "Git push to dut-1",
+            "<cmd>split | terminal git push --push-option=target=qnx-dut53<cr>",
+            desc = "Git push (target qnx-dut53)",
         },
     },
     config = function()
