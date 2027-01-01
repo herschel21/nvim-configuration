@@ -40,7 +40,6 @@ vim.o.fileencoding = "utf-8" -- the encoding written to a file
 vim.o.cmdheight = 1 -- more space in the neovim command line for displaying messages
 vim.o.autoindent = true -- copy indent from current line when starting new one
 vim.opt.shortmess:append("c") -- don't give |ins-completion-menu| messages
-vim.opt.formatoptions:remove({ "c", "r", "o" }) -- don't insert the current comment leader automatically for auto-wrapping comments using 'textwidth', hitting in insert mode, or hitting 'o' or 'O' in normal mode.
 vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- separate vim plugins from neovim in case vim still in use
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 
@@ -56,3 +55,16 @@ vim.g.clipboard = {
 	},
 	cache_enabled = 1,
 }
+
+-- Don't continue comments onto new lines. Filetype plugins turn this back on,
+-- so remove it again after they have run.
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("NoCommentContinuation", { clear = true }),
+	callback = function(args)
+		vim.schedule(function()
+			if vim.api.nvim_buf_is_valid(args.buf) then
+				vim.bo[args.buf].formatoptions = vim.bo[args.buf].formatoptions:gsub("[cro]", "")
+			end
+		end)
+	end,
+})

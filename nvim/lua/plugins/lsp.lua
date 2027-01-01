@@ -2,8 +2,8 @@ return {
 	"neovim/nvim-lspconfig",
 	ft = { "c", "cpp", "lua", "rust" },
 	dependencies = {
-		"williamboman/mason.nvim",
-		"williamboman/mason-lspconfig.nvim",
+		"mason-org/mason.nvim",
+		"mason-org/mason-lspconfig.nvim",
 		"hrsh7th/cmp-nvim-lsp",
 		"SmiteshP/nvim-navic",
 		{
@@ -19,27 +19,11 @@ return {
 		},
 	},
 	config = function()
-		-- Diagnostics UI (Neovim's LSP defaults cover keymaps like grn/gra/grr/gri/grt/gO/K/i_CTRL-S,
-		-- so we only add what those don't: diagnostic navigation/float and workspace symbols below).
-		vim.diagnostic.config({
-			severity_sort = true,
-			float = { border = "rounded", source = true },
-			virtual_text = { prefix = "●" },
-			signs = {
-				text = {
-					[vim.diagnostic.severity.ERROR] = "",
-					[vim.diagnostic.severity.WARN] = "",
-					[vim.diagnostic.severity.INFO] = "",
-					[vim.diagnostic.severity.HINT] = "",
-				},
-			},
-		})
-
 		-- Filter non-file buffers (fugitive://, git://, etc.)
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("skip-non-file-lsp", { clear = true }),
 			callback = function(event)
-				local uri = vim.uri_from_bufnr(event.buf)
+				local uri = vim.uri.from_buf(event.buf)
 				if not uri:match("^file://") then
 					-- Detach only this buffer; the client may be serving real files too
 					vim.schedule(function()
@@ -51,7 +35,7 @@ return {
 			end,
 		})
 
-		-- LSP keymaps and features
+		-- LSP keymaps and features. Neovim's defaults already cover grn/gra/grr/gri/grt/gO/K.
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
 			callback = function(event)

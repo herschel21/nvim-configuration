@@ -34,7 +34,7 @@ return {
 					return "]c"
 				end
 				vim.schedule(function()
-					gs.next_hunk()
+					gs.nav_hunk("next")
 				end)
 				return "<Ignore>"
 			end, vim.tbl_extend("force", opts, { expr = true, desc = "Next git hunk" }))
@@ -44,7 +44,7 @@ return {
 					return "[c"
 				end
 				vim.schedule(function()
-					gs.prev_hunk()
+					gs.nav_hunk("prev")
 				end)
 				return "<Ignore>"
 			end, vim.tbl_extend("force", opts, { expr = true, desc = "Previous git hunk" }))
@@ -55,8 +55,8 @@ return {
 			vim.keymap.set(
 				"n",
 				"<leader>hu",
-				gs.undo_stage_hunk,
-				vim.tbl_extend("force", opts, { desc = "Undo stage hunk" })
+				gs.stage_hunk,
+				vim.tbl_extend("force", opts, { desc = "Unstage hunk (cursor on a staged hunk)" })
 			)
 			vim.keymap.set("n", "<leader>hp", gs.preview_hunk, vim.tbl_extend("force", opts, { desc = "Preview hunk" }))
 			vim.keymap.set("n", "<leader>hb", function()

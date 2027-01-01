@@ -52,7 +52,7 @@ local plugins = {
 
 	-- Utilities
 	{ import = "plugins.lazy_dev" },
-	{ import = "plugins.bufdelete" },
+	{ import = "plugins.bufremove" },
 }
 
 -- [[ Lazy.nvim Configuration ]]

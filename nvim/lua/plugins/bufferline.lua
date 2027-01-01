@@ -37,8 +37,8 @@ function M.setup_theme(transparent)
 			show_buffer_close_icons = true,
 			show_close_icon = false,
 			always_show_bufferline = true,
-			close_command = function(n) require("bufdelete").bufdelete(n, false) end,
-			right_mouse_command = function(n) require("bufdelete").bufdelete(n, false) end,
+			close_command = function(n) require("mini.bufremove").delete(n, false) end,
+			right_mouse_command = function(n) require("mini.bufremove").delete(n, false) end,
 		},
 		highlights = require("catppuccin.special.bufferline").get_theme(),
 	})

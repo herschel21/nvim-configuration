@@ -109,7 +109,7 @@ in a tab, `<C-a>` sends to the quickfix list.
 | `<leader>gb` / `<leader>glg` / `<leader>grf` | Normal | Branch / log / reflog |
 | `<leader>gdd` | Normal | Push with the `qnx-dut53` target option |
 | `]c` / `[c` | Normal | Next / previous hunk |
-| `<leader>hs` / `<leader>hr` / `<leader>hu` | Normal | Stage / reset / undo stage hunk |
+| `<leader>hs` / `<leader>hr` / `<leader>hu` | Normal | Stage / reset / unstage hunk |
 | `<leader>hp` / `<leader>hb` / `<leader>hd` | Normal | Preview / blame / diff |
 | `<leader>tb` | Normal | Toggle line blame |
 

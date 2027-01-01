@@ -2,10 +2,10 @@ return {
 	"rmagatti/auto-session",
 	lazy = false, -- Must be eager: VimEnter fires before lazy plugins load, so auto_restore would never run
 	keys = {
-		{ "<leader>wr", "<cmd>SessionSearch<cr>", desc = "Session search" },
-		{ "<leader>ws", "<cmd>SessionSave<cr>", desc = "Save session" },
-		{ "<leader>wa", "<cmd>SessionToggleAutoSave<cr>", desc = "Toggle autosave" },
-		{ "<leader>wd", "<cmd>SessionDelete<cr>", desc = "Delete session" },
+		{ "<leader>wr", "<cmd>AutoSession search<cr>", desc = "Session search" },
+		{ "<leader>ws", "<cmd>AutoSession save<cr>", desc = "Save session" },
+		{ "<leader>wa", "<cmd>AutoSession toggle<cr>", desc = "Toggle autosave" },
+		{ "<leader>wd", "<cmd>AutoSession delete<cr>", desc = "Delete session" },
 	},
 	opts = {
 		-- Session management
@@ -27,7 +27,7 @@ return {
 		},
 
 		-- File type filtering
-		bypass_session_save_file_types = {
+		bypass_save_filetypes = {
 			"alpha",
 			"dashboard",
 			"NvimTree",
